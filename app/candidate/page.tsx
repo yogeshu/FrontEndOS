@@ -128,8 +128,10 @@ export default function CandidatePage() {
     );
   }
 
-  const progress = ((currentScenarioIndex * scenarios[0].decisions.length + currentDecisionIndex + 1) / 
-    (scenarios.length * scenarios[0].decisions.length)) * 100;
+  const progress = session.responses.length > 0 
+    ? ((session.responses.length / scenarios.reduce((sum, s) => sum + s.decisions.length, 0)) * 100)
+    : ((currentScenarioIndex * scenarios[0].decisions.length + currentDecisionIndex + 1) / 
+       (scenarios.length * scenarios[0].decisions.length)) * 100;
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8 px-4">

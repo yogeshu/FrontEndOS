@@ -18,6 +18,18 @@ function InterviewerContent() {
       try {
         const decoded = decodeURIComponent(sessionParam);
         const parsed = JSON.parse(decoded);
+        
+        // Validate session structure
+        if (!parsed || 
+            typeof parsed.id !== 'string' || 
+            typeof parsed.startedAt !== 'number' ||
+            !Array.isArray(parsed.scenarios) ||
+            !Array.isArray(parsed.responses) ||
+            !Array.isArray(parsed.overallSignals)) {
+          setError('Invalid session data structure');
+          return;
+        }
+        
         setSession(parsed);
       } catch (e) {
         setError('Invalid session data');

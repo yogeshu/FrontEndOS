@@ -10,13 +10,22 @@ export function buildDecisionTrail(
 
   for (const response of responses) {
     const scenario = scenarios.find(s => s.id === response.scenarioId);
-    if (!scenario) continue;
+    if (!scenario) {
+      console.warn(`Scenario not found for response: ${response.scenarioId}`);
+      continue;
+    }
 
     const decision = scenario.decisions.find(d => d.id === response.decisionId);
-    if (!decision) continue;
+    if (!decision) {
+      console.warn(`Decision not found for response: ${response.decisionId}`);
+      continue;
+    }
 
     const option = decision.options.find(o => o.id === response.selectedOptionId);
-    if (!option) continue;
+    if (!option) {
+      console.warn(`Option not found for response: ${response.selectedOptionId}`);
+      continue;
+    }
 
     path.push({
       scenarioId: scenario.id,
